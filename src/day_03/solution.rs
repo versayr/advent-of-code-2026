@@ -1,19 +1,3 @@
-// brainstorm
-// create struct for points with fields x and y
-// create count variable
-// convert input grid to hashset of points via iteration
-// iterate through each point, checking if it is the top left point of a square by:
-//  finding all points to its right in that row (any point with same_y and greater_x)
-//  for each pair found this way:
-//    calculate distance between the pair of points
-//    check if there is a point in the set with:
-//      same x
-//      y = original point's y + distance
-//    if both points of the pair have matching offset points:
-//      increment count by 1
-//
-// return count
-
 use std::io::{BufRead, BufReader, Seek, SeekFrom};
 use std::{collections::HashSet, fs::File};
 
@@ -36,7 +20,7 @@ fn grid_to_set(grid: &mut BufReader<File>) -> HashSet<Point> {
         if let Ok(line) = line {
             for (col, ch) in line.chars().enumerate() {
                 if ch == '#' {
-                    set.insert(Point::new(row, col));
+                    set.insert(Point::new(col, row));
                 }
             }
         }
@@ -63,18 +47,23 @@ fn get_grid_dimensions(grid: BufReader<File>) -> (usize, usize) {
 #[allow(dead_code)]
 pub fn part_1(mut grid: BufReader<File>) -> u32 {
     let set: HashSet<Point> = grid_to_set(&mut grid);
-    grid.seek(SeekFrom::Start(0)).expect("Failed to reset BufReader.");
-    let (row_length, col_length) = get_grid_dimensions(grid);
+    grid.seek(SeekFrom::Start(0))
+        .expect("Failed to reset BufReader.");
+    let (row_length, _col_length) = get_grid_dimensions(grid);
     let mut count: u32 = 0;
 
     for point in &set {
-        let mut potential_corners: Vec<Point> = Vec::new();
         let (x, y) = (point.x, point.y);
+        let max_offset: usize = row_length - x - 1;
 
-        for potential in x..row_length {
-            let corner: Point = Point::new(potential, y);
-            if set.contains(&corner) {
-                potential_corners.push(corner);
+        for offset in 1..=max_offset {
+            let upper_right: Point = Point::new(x + offset, y);
+            let lower_left: Point = Point::new(x, y + offset);
+            let lower_right: Point = Point::new(x + offset, y + offset);
+
+            if set.contains(&upper_right) && set.contains(&lower_left) && set.contains(&lower_right)
+            {
+                count += 1;
             }
         }
     }
@@ -83,6 +72,31 @@ pub fn part_1(mut grid: BufReader<File>) -> u32 {
 }
 
 #[allow(dead_code)]
-pub fn part_2() -> u32 {
-    0
+pub fn part_2(mut grid: BufReader<File>) -> u32 {
+    let set: HashSet<Point> = grid_to_set(&mut grid);
+    grid.seek(SeekFrom::Start(0))
+        .expect("Failed to reset BufReader.");
+    let (row_length, col_length) = get_grid_dimensions(grid);
+    let mut count: u32 = 0;
+
+    for point in &set {
+        let max_primary_offset: usize = row_length - point.x - 1;
+        let max_secondary_offset: usize = col_length - point.y - 1;
+
+        for primary_offset in 1..=max_primary_offset {
+            for secondary_offset in 1..=max_secondary_offset {
+                let first: Point = Point::new(point.x + primary_offset, point.y + secondary_offset);
+                let second: Point =
+                    Point::new(first.x + secondary_offset, first.y - primary_offset);
+                let third: Point =
+                    Point::new(second.x - primary_offset, second.y - secondary_offset);
+
+                if set.contains(&first) && set.contains(&second) && set.contains(&third) {
+                    count += 1;
+                }
+            }
+        }
+    }
+
+    count
 }
