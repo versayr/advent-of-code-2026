@@ -18,18 +18,19 @@ fn get_grid_details(grid: BufReader<File>) -> (HashSet<Point>, usize, usize) {
     let mut rows = 0;
     let mut cols = 0;
 
-    for (row, line) in grid.lines().enumerate() {
-        if let Ok(line) = line {
-            if cols == 0 {
-                cols = line.len();
-            }
-            for (col, ch) in line.chars().enumerate() {
-                if ch == '#' {
-                    set.insert(Point::new(col, row));
-                }
+    for (row, line) in grid
+        .lines()
+        .map_while(Result::ok)
+        .enumerate()
+    {
+        if cols == 0 {
+            cols = line.len();
+        }
+        for (col, ch) in line.chars().enumerate() {
+            if ch == '#' {
+                set.insert(Point::new(col, row));
             }
         }
-
         rows += 1;
     }
 

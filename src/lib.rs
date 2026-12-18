@@ -13,14 +13,17 @@ mod tests {
     #[test]
     fn test_day_01() {
         use crate::day_01::solution::{part_1, part_2};
-        let file = File::open("src/day_01/data").expect("No such file or directory.");
+        let base_directory = "src/day_01/";
+        let file =
+            File::open(format!("{}data", base_directory)).expect("No such file or directory.");
         let file = BufReader::new(file);
 
         let solution = part_1(file);
         // println!("solution_01 p1 result: {p1}");
         assert_eq!(solution, 261880080);
 
-        let file = File::open("src/day_01/data").expect("No such file or directory.");
+        let file =
+            File::open(format!("{}data", base_directory)).expect("No such file or directory.");
         let file = BufReader::new(file);
 
         let solution = part_2(file);
@@ -56,50 +59,52 @@ mod tests {
         let file = File::open("src/day_03/data").expect("No such file or directory.");
         let grid = BufReader::new(file);
         let solution = part_1(grid);
-        println!("part 1 result: {solution}");
+        // println!("part 1 result: {solution}");
         assert_eq!(solution, 366);
 
-        let file = File::open("src/day_03/tests/part_1/01_squares_00")
-            .expect("No such file or directory.");
+        let part_1_dir = "src/day_03/tests/part_1/";
+
+        let file =
+            File::open(format!("{part_1_dir}01_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 1);
-        let file = File::open("src/day_03/tests/part_1/01_squares_01")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}01_squares_01")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 1);
-        let file = File::open("src/day_03/tests/part_1/01_squares_02")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}01_squares_02")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 1);
-        let file = File::open("src/day_03/tests/part_1/01_squares_03")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}01_squares_03")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 1);
 
-        let file = File::open("src/day_03/tests/part_1/02_squares_00")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}02_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 2);
-        let file = File::open("src/day_03/tests/part_1/02_squares_01")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}02_squares_01")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 2);
-        let file = File::open("src/day_03/tests/part_1/02_squares_02")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}02_squares_02")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 2);
-        let file = File::open("src/day_03/tests/part_1/02_squares_03")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}02_squares_03")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 2);
 
-        let file = File::open("src/day_03/tests/part_1/05_squares_00")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}05_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 5);
 
-        let file = File::open("src/day_03/tests/part_1/30_squares_00")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_1_dir}30_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_1(grid), 30);
 
@@ -109,46 +114,72 @@ mod tests {
         // println!("part 2 result: {solution}");
         assert_eq!(solution, 1696);
 
-        let file = File::open("src/day_03/tests/part_2/001_squares_00")
-            .expect("No such file or directory.");
+        let part_2_dir = "src/day_03/tests/part_2/";
+
+        let file =
+            File::open(format!("{part_2_dir}001_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         let solution = part_2(grid);
         assert_eq!(solution, 1);
 
-        let file = File::open("src/day_03/tests/part_2/001_squares_01")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_2_dir}001_squares_01")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         let solution = part_2(grid);
         assert_eq!(solution, 1);
 
-        let file = File::open("src/day_03/tests/part_2/001_squares_02")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_2_dir}001_squares_02")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_2(grid), 1);
 
-        let file = File::open("src/day_03/tests/part_2/001_squares_03")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_2_dir}001_squares_03")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_2(grid), 1);
 
-        let file = File::open("src/day_03/tests/part_2/005_squares_00")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_2_dir}005_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_2(grid), 5);
 
-        let file = File::open("src/day_03/tests/part_2/006_squares_00")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_2_dir}006_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_2(grid), 6);
 
-        let file = File::open("src/day_03/tests/part_2/006_squares_01")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_2_dir}006_squares_01")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_2(grid), 6);
 
-        let file = File::open("src/day_03/tests/part_2/196_squares_00")
-            .expect("No such file or directory.");
+        let file =
+            File::open(format!("{part_2_dir}196_squares_00")).expect("No such file or directory.");
         let grid = BufReader::new(file);
         assert_eq!(part_2(grid), 196);
+    }
+
+    #[test]
+    fn test_day_04() {
+        use crate::day_04::solution::{part_1, part_2};
+        let file = File::open("src/day_04/data").expect("No such file or directory.");
+        let solution = part_1(BufReader::new(file));
+        // println!("Part 1 solution: {solution}");
+        assert_eq!(solution, 7874);
+
+        let file = File::open("src/day_04/tests/part_1/instructions_00")
+            .expect("No such file or directory.");
+        let solution = part_1(BufReader::new(file));
+        assert_eq!(solution, 16);
+
+        let file = File::open("src/day_04/data").expect("No such file or directory.");
+        let solution = part_2(BufReader::new(file)).expect("");
+        // println!("Part 2 solution: {solution}");
+        assert_eq!(solution, 1772);
+
+        let file = File::open("src/day_04/tests/part_2/instructions_00")
+            .expect("No such file or directory.");
+        let solution = part_2(BufReader::new(file)).expect("");
+        assert_eq!(solution, 16);
     }
 }
